@@ -1,159 +1,458 @@
 <!DOCTYPE html>
-<html lang="bn" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <!-- SEO ও Google Search মেটা ট্যাগ -->
-  <title>FileCraft Online — Free Online File Tools & Converter</title>
-  <meta name="description" content="FileCraft Online ব্যবহার করে ব্রাউজার থেকেই দ্রুত এবং সহজে ফাইল কনভার্ট, এডিট ও ম্যানেজ করুন। বাংলা ও English সাপোর্টসহ আধুনিক ওয়েব টুলস।" />
-  <meta name="keywords" content="FileCraft Online, online file converter, file tools, bangla file tools, free online tools" />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://filecraft-online1.salmaakter979445.workers.dev/" />
-
-  <!-- Open Graph (Google ও সোশ্যাল প্রিভিউ) -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="FileCraft Online — Free Online File Tools & Converter" />
-  <meta property="og:description" content="Fast, clean browser-based file tools with Bangla & English support and Firebase account sync." />
-  <meta property="og:url" content="https://filecraft-online1.salmaakter979445.workers.dev/" />
-
-  <!-- স্টাইলশিট -->
-  <link rel="stylesheet" href="css/style.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FileCraft Online - Text & File Generator</title>
+<meta name="description" content="Create, edit, download and securely save text and code files online with FileCraft Online.">
+<meta name="keywords" content="FileCraft Online, text file generator, code file generator, file converter, bangla file tools, online file tools">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:title" content="FileCraft Online - Text & File Generator">
+<meta property="og:description" content="Create, edit, download and securely save text and code files online with FileCraft Online.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://codehaat.oneapp.dev">
+<link rel="canonical" href="https://codehaat.oneapp.dev">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M20 12h16l8 8v32H20z' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M36 12v8h8' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
-  <!-- টপ নেভিগেশন -->
-  <header class="topbar">
-    <div class="brand">
-      <span class="brand-logo" aria-hidden="true">FC</span>
-      <span class="brand-name" data-i18n="appName">FileCraft Online</span>
-    </div>
 
-    <nav class="nav-actions" aria-label="Main Navigation">
-      <button id="langToggleBtn" class="btn btn-outline" type="button" data-i18n="switchLang">
-        English
-      </button>
-      <button id="themeToggleBtn" class="btn btn-outline" type="button" data-i18n="toggleTheme">
-        Theme
-      </button>
-      <button id="authBtn" class="btn btn-primary" type="button" data-i18n="login">
-        Login
-      </button>
+<header class="site-header">
+  <div class="container header-row">
+    <a href="#home" class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#04140f" stroke-width="2"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/></svg>
+      </span>
+      <span>FileCraft <span style="color:var(--primary)">Online</span></span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary">
+      <a href="#home" data-i18n="nav_home">Home</a>
+      <a href="#generator" data-i18n="nav_generator">Generator</a>
+      <a href="#myfiles" data-i18n="nav_myfiles">My Files</a>
+      <a href="#features" data-i18n="nav_features">Features</a>
+      <a href="#about" data-i18n="nav_about">About</a>
     </nav>
-  </header>
 
-  <!-- মূল কন্টেন্ট -->
-  <main class="container">
-    <!-- হিরো সেকশন ও Smartlink -->
-    <section class="hero card">
-      <h1 data-i18n="heroTitle">FileCraft Online</h1>
-      <p class="subtitle" data-i18n="heroSubtitle">
-        আপনার ব্রাউজার থেকেই সহজে ফাইল প্রসেস, কনভার্ট ও ম্যানেজ করুন।
-      </p>
-
-      <div class="hero-cta">
-        <a
-          href="https://arwf.org/4/bc9bc33783742d12595561efbce619b0"
-          target="_blank"
-          rel="noopener noreferrer sponsored"
-          class="btn btn-primary"
-          data-i18n="smartLinkCta"
-        >
-          Open Smart Tool
-        </a>
+    <div class="header-actions">
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" id="lang-bn" data-lang="bn">বাংলা</button>
+        <button type="button" id="lang-en" data-lang="en" class="active">English</button>
       </div>
-    </section>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">
+        <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
 
-    <!-- অ্যাকাউন্ট ও অথেনটিকেশন সেকশন -->
-    <section id="authSection" class="card auth-card">
-      <div class="auth-header">
-        <h2 data-i18n="accountTitle">Account & Sync</h2>
-        <span id="userStatus" class="status-badge" data-i18n="signedOut">Signed out</span>
+      <span class="user-chip" id="user-chip">
+        <span class="user-avatar" id="user-avatar">U</span>
+        <span id="user-chip-name" style="font-size:.85rem;font-weight:700;"></span>
+      </span>
+      <button type="button" class="btn btn-primary btn-sm" id="login-btn" data-i18n="nav_login">Login</button>
+
+      <button type="button" class="icon-btn hamburger" id="hamburger-btn" aria-label="Open menu" aria-haspopup="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="mobile-drawer-root"></div>
+
+<main id="home">
+  <section class="hero">
+    <div class="container">
+      <span class="hero-badge" id="hero-badge" data-i18n="hero_badge">No login required to get started</span>
+      <h1 data-i18n="hero_title">Text File Generator Online</h1>
+      <p class="lead" data-i18n="hero_sub">Create text and code files quickly and easily.</p>
+      <p class="lead" id="hero-welcome" hidden></p>
+      <div class="actions-row" style="justify-content:center;">
+        <a href="#generator" class="btn btn-primary" data-i18n="hero_cta">Start Generating</a>
+        <a href="#features" class="btn btn-outline" data-i18n="hero_cta2">See Features</a>
       </div>
+    </div>
+  </section>
 
-      <div id="loginFormBox" class="form-grid">
-        <input
-          id="emailInput"
-          type="email"
-          placeholder="Email address"
-          autocomplete="email"
-          required
-        />
-        <input
-          id="passwordInput"
-          type="password"
-          placeholder="Password"
-          autocomplete="current-password"
-          required
-        />
-        <div class="btn-group">
-          <button id="emailLoginBtn" class="btn btn-primary" type="button" data-i18n="signIn">
-            Sign In
-          </button>
-          <button id="emailSignupBtn" class="btn btn-outline" type="button" data-i18n="signUp">
-            Sign Up
-          </button>
-          <button id="googleLoginBtn" class="btn btn-outline" type="button" data-i18n="googleSignIn">
-            Continue with Google
-          </button>
+  <section id="generator">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="gen_title">File Generator</h2>
+        <p data-i18n="gen_sub">Works instantly in your browser — no account needed.</p>
+      </div>
+      <div class="card">
+        <label class="field-label" for="main-textarea" data-i18n="label_text">Enter Text ↓</label>
+        <textarea id="main-textarea" data-i18n-placeholder="ph_text" placeholder="Input text" aria-describedby="text-stats"></textarea>
+        <div class="stat-row" id="text-stats">
+          <span class="stat-pill"><b id="stat-chars">0</b> <span data-i18n="stat_chars">Characters</span></span>
+          <span class="stat-pill"><b id="stat-words">0</b> <span data-i18n="stat_words">Words</span></span>
+          <span class="stat-pill"><b id="stat-lines">0</b> <span data-i18n="stat_lines">Lines</span></span>
+        </div>
+
+        <div class="grid-2" style="margin-top:10px;">
+          <div>
+            <label class="field-label" for="filename-input" data-i18n="label_filename">Enter File Name ↓</label>
+            <input type="text" id="filename-input" data-i18n-placeholder="ph_filename" placeholder="my text">
+          </div>
+          <div>
+            <label class="field-label" for="format-select" data-i18n="label_format">Select File Format ↓</label>
+            <div class="select-wrap">
+              <select id="format-select">
+                <option value="txt">Text File (.txt)</option>
+                <option value="html">HTML File (.html)</option>
+                <option value="css">CSS File (.css)</option>
+                <option value="js">JS File (.js)</option>
+                <option value="json">JSON File (.json)</option>
+                <option value="xml">XML File (.xml)</option>
+                <option value="svg">SVG File (.svg)</option>
+                <option value="csv">CSV File (.csv)</option>
+                <option value="md">Markdown File (.md)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <button type="button" class="btn btn-primary" id="generate-btn" data-i18n="btn_generate">Create & Download File</button>
+          <button type="button" class="btn btn-outline" id="save-cloud-btn" data-i18n="btn_save_cloud">Save to My Files</button>
+          <button type="button" class="btn btn-ghost" id="clear-generator-btn" data-i18n="btn_clear">Clear</button>
+        </div>
+        <p class="error-text" id="generator-error"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="upload">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="up_title">Upload File</h2>
+        <p data-i18n="up_sub">Preview, edit and manage files right in your browser.</p>
+      </div>
+      <div class="card">
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload file">
+          <p style="margin-bottom:10px;font-weight:700;" data-i18n="up_drop">Drag & drop files here, or</p>
+          <button type="button" class="btn btn-primary btn-sm" id="browse-btn" data-i18n="up_browse">Browse Files</button>
+          <input type="file" id="file-input" class="visually-hidden" multiple accept=".txt,.html,.css,.js,.json,.xml,.svg,.csv,.md,.jpg,.jpeg,.png,.webp">
+          <p class="field-help" data-i18n="up_hint">Supports text/code files and images (JPG, PNG, WEBP)</p>
+        </div>
+        <div class="file-list" id="uploaded-file-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="myfiles" class="auth-only" hidden>
+    <div class="container">
+      <div class="section-head flex-between">
+        <div>
+          <h2 data-i18n="mf_title">My Files</h2>
+          <p data-i18n="mf_sub">Your cloud-saved files, synced across devices.</p>
         </div>
       </div>
-
-      <div id="userProfileBox" class="profile-box hidden">
-        <p><strong data-i18n="loggedInAs">Logged in as:</strong> <span id="userEmailDisplay"></span></p>
-        <button id="logoutBtn" class="btn btn-outline" type="button" data-i18n="logout">
-          Logout
-        </button>
+      <div class="card">
+        <div class="flex-between" style="margin-bottom:14px;">
+          <div class="search-input-wrap" style="flex:1;">
+            <input type="text" id="myfiles-search" data-i18n-placeholder="mf_search_ph" placeholder="Search files...">
+          </div>
+          <div class="tag-list" style="margin:0;">
+            <button type="button" class="chip-btn active" data-filter="all" data-i18n="mf_filter_all">All</button>
+            <button type="button" class="chip-btn" data-filter="favorite" data-i18n="mf_filter_fav">Favorite Files</button>
+            <button type="button" class="chip-btn" data-filter="recent" data-i18n="mf_filter_recent">Recent Files</button>
+          </div>
+        </div>
+        <div class="overflow-x">
+          <table class="files-table" id="myfiles-table">
+            <thead>
+              <tr>
+                <th data-i18n="th_name">File Name</th>
+                <th data-i18n="th_format">Format</th>
+                <th data-i18n="th_size">Size</th>
+                <th data-i18n="th_updated">Updated</th>
+                <th data-i18n="th_actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="myfiles-tbody"></tbody>
+          </table>
+        </div>
+        <p class="empty-state" id="myfiles-empty" data-i18n="mf_empty">No files yet. Generate or upload a file and save it here.</p>
       </div>
+    </div>
+  </section>
 
-      <p id="authMessage" class="feedback-msg" role="status" aria-live="polite"></p>
-    </section>
-
-    <!-- ফাইল ওয়ার্কস্পেস সেকশন -->
-    <section id="workspaceSection" class="card workspace-card">
-      <h2 data-i18n="workspaceTitle">File Workspace</h2>
-      <p class="muted" data-i18n="workspaceDesc">
-        এক বা একাধিক ফাইল নির্বাচন করে বিস্তারিত তথ্য দেখুন এবং দ্রুত প্রসেস করুন।
-      </p>
-
-      <div class="dropzone">
-        <input id="fileInput" type="file" multiple />
-        <label for="fileInput" class="btn btn-primary" data-i18n="chooseFiles">
-          Choose Files
-        </label>
+  <section id="dashboard" class="auth-only" hidden>
+    <div class="container">
+      <div class="section-head">
+        <h2 id="dash-welcome" data-i18n="dash_welcome">Welcome</h2>
       </div>
-
-      <div id="fileList" class="file-list"></div>
-    </section>
-
-    <!-- Banner 320x50 অ্যাড ইউনিট -->
-    <section class="card ad-banner-section" aria-label="Advertisement">
-      <p class="ad-label">Sponsored</p>
-      <div class="banner-320x50-wrapper">
-        <script>
-          atOptions = {
-            'key' : 'faa0e224e77982ff390a2c34e1b49c1b',
-            'format' : 'iframe',
-            'height' : 50,
-            'width' : 320,
-            'params' : {}
-          };
-        </script>
-        <script data-cfasync="false" src="https://bicea.org/22/faa0e224e77982ff390a2c34e1b49c1b"></script>
+      <div class="dash-cards">
+        <div class="dash-card"><div class="num" id="dash-total">0</div><div class="lbl" data-i18n="dash_total">Total Files</div></div>
+        <div class="dash-card"><div class="num" id="dash-fav">0</div><div class="lbl" data-i18n="dash_fav">Favorite Files</div></div>
+        <div class="dash-card"><div class="num" id="dash-recent">0</div><div class="lbl" data-i18n="dash_recent">Recent Files</div></div>
+        <div class="dash-card"><div class="num" id="dash-storage">0 KB</div><div class="lbl" data-i18n="dash_storage">Storage Usage</div></div>
       </div>
-    </section>
-  </main>
+      <div class="actions-row">
+        <a href="#generator" class="btn btn-primary btn-sm" data-i18n="dash_new">Create New File</a>
+        <a href="#upload" class="btn btn-outline btn-sm" data-i18n="up_title">Upload File</a>
+        <a href="#myfiles" class="btn btn-outline btn-sm" data-i18n="nav_myfiles">My Files</a>
+      </div>
+    </div>
+  </section>
 
-  <!-- ফুটার -->
-  <footer class="footer">
-    <p>&copy; <span id="yearSpan">2026</span> FileCraft Online. All rights reserved.</p>
-  </footer>
+  <section id="features">
+    <div class="container">
+      <div class="section-head"><h2 data-i18n="feat_title">Features</h2></div>
+      <div class="grid-2" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
+        <div class="card"><h3 data-i18n="feat1_h">No Login Required</h3><p data-i18n="feat1_p">Generate and download files instantly as a guest.</p></div>
+        <div class="card"><h3 data-i18n="feat2_h">9 File Formats</h3><p data-i18n="feat2_p">TXT, HTML, CSS, JS, JSON, XML, SVG, CSV and Markdown.</p></div>
+        <div class="card"><h3 data-i18n="feat3_h">Cloud Sync</h3><p data-i18n="feat3_p">Log in to save files securely and access them on any device.</p></div>
+        <div class="card"><h3 data-i18n="feat4_h">Bilingual</h3><p data-i18n="feat4_p">Fully usable in English and বাংলা.</p></div>
+        <div class="card"><h3 data-i18n="feat5_h">Dark Mode</h3><p data-i18n="feat5_p">Switch between light and dark themes anytime.</p></div>
+        <div class="card"><h3 data-i18n="feat6_h">Private by Design</h3><p data-i18n="feat6_p">Your cloud files are isolated to your account only.</p></div>
+      </div>
+    </div>
+  </section>
 
-  <!-- Social Bar অ্যাড ইউনিট -->
-  <script data-cfasync="false" src="https://bicea.org/14/bf303ffe1a3e3da8a04d66cd81ab04f9"></script>
+  <section id="profile" class="auth-only" hidden>
+    <div class="container">
+      <div class="section-head"><h2 data-i18n="nav_profile">Profile</h2></div>
+      <div class="card" style="max-width:480px;">
+        <div class="field"><label class="field-label" data-i18n="pf_name">Name</label><input type="text" id="profile-name"></div>
+        <div class="field"><label class="field-label" data-i18n="pf_email">Email</label><input type="text" id="profile-email" disabled></div>
+        <div class="field"><label class="field-label" data-i18n="pf_created">Account Created</label><input type="text" id="profile-created" disabled></div>
+        <button type="button" class="btn btn-primary" id="profile-save-btn" data-i18n="pf_save">Save Changes</button>
+        <p class="error-text" id="profile-msg"></p>
+      </div>
+    </div>
+  </section>
 
-  <!-- অ্যাপ্লিকেশন মডিউল -->
-  <script type="module" src="js/firebase-config.js"></script>
-  <script type="module" src="js/i18n.js"></script>
-  <script type="module" src="js/app.js"></script>
+  <section id="settings">
+    <div class="container">
+      <div class="section-head"><h2 data-i18n="nav_settings">Settings</h2></div>
+      <div class="card" style="max-width:480px;">
+        <div class="field">
+          <label class="field-label" data-i18n="set_lang">Language</label>
+          <div class="lang-toggle" style="width:fit-content;">
+            <button type="button" data-lang="bn">বাংলা</button>
+            <button type="button" data-lang="en" class="active">English</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" data-i18n="set_theme">Theme</label>
+          <div class="tag-list" style="margin:0;">
+            <button type="button" class="chip-btn" data-theme-choice="light" data-i18n="set_light">Light</button>
+            <button type="button" class="chip-btn" data-theme-choice="dark" data-i18n="set_dark">Dark</button>
+            <button type="button" class="chip-btn active" data-theme-choice="system" data-i18n="set_system">System</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" data-i18n="set_notif">Notification Preference</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:.9rem;">
+            <input type="checkbox" id="notif-toggle" checked> <span data-i18n="set_notif_on">Show toast notifications</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-head"><h2 data-i18n="about_title">About</h2></div>
+      <div class="card">
+        <p data-i18n="about_body">FileCraft Online is a browser-based file generation and management platform designed to make creating, editing, downloading and securely saving text and code files simple.</p>
+        <p><strong data-i18n="about_dev">Developer:</strong> Jamil Mahmud Akash</p>
+        <p><strong data-i18n="about_email">Email:</strong> <a href="mailto:salmaakter979445@gmail.com">salmaakter979445@gmail.com</a></p>
+        <p><strong data-i18n="about_web">Website:</strong> <a href="https://codehaat.oneapp.dev" target="_blank" rel="noopener">https://codehaat.oneapp.dev</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="container">
+      <div class="section-head"><h2 data-i18n="priv_title">Privacy Policy</h2></div>
+      <div class="card">
+        <ul style="margin:0;padding-left:18px;color:var(--text-muted);" id="privacy-list">
+          <li data-i18n="priv_1">Guest files can be processed locally in your browser and are never uploaded unless you choose to save them.</li>
+          <li data-i18n="priv_2">Logged-in users can save files to Firebase Cloud Storage.</li>
+          <li data-i18n="priv_3">File metadata (name, format, size, dates) may be stored in Cloud Firestore.</li>
+          <li data-i18n="priv_4">Firebase Authentication handles account sign-in and passwords.</li>
+          <li data-i18n="priv_5">Passwords are never stored by this application in Firestore or localStorage.</li>
+          <li data-i18n="priv_6">LocalStorage is used only for non-sensitive preferences like language and theme.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="terms">
+    <div class="container">
+      <div class="section-head"><h2 data-i18n="terms_title">Terms of Use</h2></div>
+      <div class="card">
+        <p data-i18n="terms_body">By using FileCraft Online you agree to use the service responsibly. Files you generate or upload are your own responsibility. We provide the service as-is without warranty of any kind.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Banner 320x50 অ্যাড ইউনিট -->
+  <section id="ad-banner" style="padding:16px 0;">
+    <div class="container" style="display:flex;justify-content:center;align-items:center;">
+      <script>
+        atOptions = {
+          'key' : 'faa0e224e77982ff390a2c34e1b49c1b',
+          'format' : 'iframe',
+          'height' : 50,
+          'width' : 320,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bicea.org/22/faa0e224e77982ff390a2c34e1b49c1b"></script>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#home" class="brand" style="margin-bottom:10px;">
+          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#04140f" stroke-width="2"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/></svg></span>
+          <span>FileCraft Online</span>
+        </a>
+        <p style="max-width:280px;font-size:.88rem;" data-i18n="footer_tag">Create, manage and download text files — right in your browser.</p>
+      </div>
+      <div>
+        <h4 data-i18n="footer_links">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#home" data-i18n="nav_home">Home</a></li>
+          <li><a href="#generator" data-i18n="nav_generator">Generator</a></li>
+          <li><a href="#myfiles" data-i18n="nav_myfiles">My Files</a></li>
+          <li><a href="#features" data-i18n="nav_features">Features</a></li>
+          <li><a href="#about" data-i18n="nav_about">About</a></li>
+          <li><a href="#privacy" data-i18n="priv_title">Privacy</a></li>
+          <li><a href="#terms" data-i18n="terms_title">Terms</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer_contact">Contact</h4>
+        <ul class="footer-links">
+          <li data-i18n="about_dev_line">Developer: Jamil Mahmud Akash</li>
+          <li><a href="mailto:salmaakter979445@gmail.com">salmaakter979445@gmail.com</a></li>
+          <li><a href="https://codehaat.oneapp.dev" target="_blank" rel="noopener">codehaat.oneapp.dev</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="footer-year"></span> FileCraft Online</span>
+      <span data-i18n="footer_dev">Built by Jamil Mahmud Akash</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="login-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <div class="modal-head"><h3 id="login-title" data-i18n="nav_login">Login</h3><button class="modal-close" data-close-modal="login-modal" aria-label="Close">&times;</button></div>
+    <form id="login-form">
+      <div class="field"><label class="field-label" for="login-email" data-i18n="pf_email">Email</label><input type="email" id="login-email" required autocomplete="email"></div>
+      <div class="field">
+        <label class="field-label" for="login-password" data-i18n="auth_password">Password</label>
+        <div class="pw-wrap"><input type="password" id="login-password" required autocomplete="current-password"><button type="button" class="pw-toggle" data-toggle-pw="login-password" data-i18n="auth_show">Show</button></div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" id="login-submit" data-i18n="nav_login">Login</button>
+      <p class="error-text" id="login-error"></p>
+      <div class="auth-switch"><button type="button" id="forgot-link" data-i18n="auth_forgot">Forgot Password</button></div>
+      <div class="auth-switch"><span data-i18n="auth_no_account">Don't have an account?</span> <button type="button" id="to-signup" data-i18n="nav_signup">Sign Up</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="signup-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="signup-title">
+    <div class="modal-head"><h3 id="signup-title" data-i18n="nav_signup">Sign Up</h3><button class="modal-close" data-close-modal="signup-modal" aria-label="Close">&times;</button></div>
+    <form id="signup-form">
+      <div class="field"><label class="field-label" for="signup-name" data-i18n="pf_name">Full Name</label><input type="text" id="signup-name" required autocomplete="name"></div>
+      <div class="field"><label class="field-label" for="signup-email" data-i18n="pf_email">Email</label><input type="email" id="signup-email" required autocomplete="email"></div>
+      <div class="field">
+        <label class="field-label" for="signup-password" data-i18n="auth_password">Password</label>
+        <div class="pw-wrap"><input type="password" id="signup-password" required minlength="6" autocomplete="new-password"><button type="button" class="pw-toggle" data-toggle-pw="signup-password" data-i18n="auth_show">Show</button></div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="signup-confirm" data-i18n="auth_confirm">Confirm Password</label>
+        <div class="pw-wrap"><input type="password" id="signup-confirm" required minlength="6" autocomplete="new-password"><button type="button" class="pw-toggle" data-toggle-pw="signup-confirm" data-i18n="auth_show">Show</button></div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" id="signup-submit" data-i18n="nav_signup">Sign Up</button>
+      <p class="error-text" id="signup-error"></p>
+      <div class="auth-switch"><span data-i18n="auth_have_account">Already have an account?</span> <button type="button" id="to-login" data-i18n="nav_login">Login</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="forgot-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="forgot-title">
+    <div class="modal-head"><h3 id="forgot-title" data-i18n="auth_forgot">Forgot Password</h3><button class="modal-close" data-close-modal="forgot-modal" aria-label="Close">&times;</button></div>
+    <form id="forgot-form">
+      <div class="field"><label class="field-label" for="forgot-email" data-i18n="pf_email">Email</label><input type="email" id="forgot-email" required></div>
+      <button type="submit" class="btn btn-primary btn-block" data-i18n="auth_send_reset">Send Reset Email</button>
+      <p class="error-text" id="forgot-msg"></p>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="guest-save-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="gs-title">
+    <div class="modal-head"><h3 id="gs-title" data-i18n="gs_title">Account Needed</h3><button class="modal-close" data-close-modal="guest-save-modal" aria-label="Close">&times;</button></div>
+    <p data-i18n="gs_body">Cloud saving requires an account.</p>
+    <div class="actions-row">
+      <button type="button" class="btn btn-primary" id="gs-login" data-i18n="nav_login">Login</button>
+      <button type="button" class="btn btn-outline" id="gs-signup" data-i18n="nav_signup">Sign Up</button>
+      <button type="button" class="btn btn-ghost" data-close-modal="guest-save-modal" data-i18n="gs_cancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="editor-modal" hidden>
+  <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+    <div class="modal-head">
+      <h3 id="editor-title" data-i18n="ed_title">Edit File</h3>
+      <button class="modal-close" data-close-modal="editor-modal" aria-label="Close">&times;</button>
+    </div>
+    <div class="editor-toolbar">
+      <button type="button" class="btn btn-sm btn-outline" id="ed-copy" data-i18n="ed_copy">Copy</button>
+      <button type="button" class="btn btn-sm btn-outline" id="ed-undo" data-i18n="ed_undo">Undo</button>
+      <button type="button" class="btn btn-sm btn-outline" id="ed-redo" data-i18n="ed_redo">Redo</button>
+      <button type="button" class="btn btn-sm btn-outline" id="ed-clear" data-i18n="ed_clear">Clear</button>
+      <button type="button" class="btn btn-sm btn-outline" id="ed-find" data-i18n="ed_find">Find & Replace</button>
+      <span id="ed-json-tools" hidden style="display:contents;">
+        <button type="button" class="btn btn-sm btn-outline" id="ed-json-format" data-i18n="ed_json_format">Format JSON</button>
+        <button type="button" class="btn btn-sm btn-outline" id="ed-json-minify" data-i18n="ed_json_minify">Minify JSON</button>
+        <button type="button" class="btn btn-sm btn-outline" id="ed-json-validate" data-i18n="ed_json_validate">Validate JSON</button>
+      </span>
+    </div>
+    <div class="field" id="ed-find-row" hidden style="display:flex;gap:8px;flex-wrap:wrap;">
+      <input type="text" id="ed-find-input" placeholder="Find" style="flex:1;min-width:120px;">
+      <input type="text" id="ed-replace-input" placeholder="Replace with" style="flex:1;min-width:120px;">
+      <button type="button" class="btn btn-sm btn-primary" id="ed-replace-btn" data-i18n="ed_replace_all">Replace All</button>
+    </div>
+    <textarea id="editor-textarea"></textarea>
+    <p class="field-help" id="ed-json-status"></p>
+    <div class="actions-row">
+      <button type="button" class="btn btn-primary" id="ed-download" data-i18n="btn_download">Download</button>
+      <button type="button" class="btn btn-outline auth-only" id="ed-save-cloud" hidden data-i18n="btn_save_cloud">Save to My Files</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="image-modal" hidden>
+  <div class="modal modal-lg" role="dialog" aria-modal="true">
+    <div class="modal-head"><h3 data-i18n="img_preview">Image Preview</h3><button class="modal-close" data-close-modal="image-modal" aria-label="Close">&times;</button></div>
+    <img id="image-preview-el" alt="" style="border-radius:12px;max-height:60vh;object-fit:contain;width:100%;background:var(--surface-2);">
+    <p id="image-preview-meta" class="field-help"></p>
+  </div>
+</div>
+
+<div id="toast-container" aria-live="polite"></div>
+
+<!-- Social Bar অ্যাড ইউনিট -->
+<script data-cfasync="false" src="https://bicea.org/14/bf303ffe1a3e3da8a04d66cd81ab04f9"></script>
+
+<script type="module" src="./js/app.js"></script>
 </body>
 </html>
