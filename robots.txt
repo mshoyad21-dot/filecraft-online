@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://filecraft-online1.salmaakter979445.workers.dev/sitemap.xml
